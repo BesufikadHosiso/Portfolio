@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+.env*.local
+.DS_Store
+
+# local reference files
+/*.jpeg
+/*.jpg
+/*.png
+/*.pdf
