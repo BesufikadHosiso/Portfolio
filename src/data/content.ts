@@ -10,7 +10,6 @@ export const content = {
     viewWork: "View work",
     getInTouch: "Get in touch",
     startConversation: "Start a conversation",
-    openFullPage: "Open full page",
     viewLive: "Live site",
     viewCode: "Source code",
     nextProject: "Next project",

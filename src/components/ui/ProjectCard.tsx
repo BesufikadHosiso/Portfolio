@@ -1,21 +1,31 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Tag } from "@/components/ui/Tag";
 import type { Project } from "@/data/projects";
 
 type ProjectCardProps = {
   project: Project;
+  onSelect: (slug: string) => void;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   const media = project.media[0];
 
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group block h-full rounded-3xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-4"
+    <a
+      href={`#project-${project.slug}`}
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onSelect(project.slug);
+      }}
+      className="group block h-full w-full rounded-3xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-4"
       aria-label={`Open ${project.title} details`}
+      aria-haspopup="dialog"
+      aria-controls="project-dialog"
+      data-project-card={project.slug}
     >
       <Card className="flex h-full flex-col overflow-hidden p-0">
         <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-muted">
@@ -85,6 +95,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </ul>
         </div>
       </Card>
-    </Link>
+    </a>
   );
 }

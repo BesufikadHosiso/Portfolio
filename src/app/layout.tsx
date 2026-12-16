@@ -107,8 +107,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({
   children,
-  modal,
-}: Readonly<{ children: React.ReactNode; modal: React.ReactNode }>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
@@ -117,7 +116,6 @@ export default function RootLayout({
         </a>
         <SiteHeader />
         {children}
-        {modal}
         <SiteFooter />
         <ScrollReveal />
       </body>
