@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetail } from "@/components/project/ProjectDetail";
 import { getAdjacentProjects, getProjectBySlug, projects } from "@/data/projects";
-import { site } from "@/data/site";
+import { site, siteUrl } from "@/data/site";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -19,16 +19,35 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   const title = project.title;
   const description = project.oneLineSummary;
-  const image = project.media.find((item) => item.type === "image")?.src ?? project.media[0]?.poster;
+  const url = `/projects/${project.slug}`;
 
   return {
     title,
     description,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
       title: `${project.title} | ${site.name}`,
       description,
+      url,
+      siteName: site.name,
+      locale: site.locale,
       type: "article",
-      images: image ? [{ url: image, alt: project.media[0]?.alt ?? project.title }] : undefined,
+      images: [
+        {
+          url: `/projects/${project.slug}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: `${project.title} project preview by ${site.name}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | ${site.name}`,
+      description,
+      images: [`/projects/${project.slug}/opengraph-image`],
     },
   };
 }

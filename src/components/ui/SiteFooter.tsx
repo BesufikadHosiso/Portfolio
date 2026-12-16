@@ -19,7 +19,7 @@ export function SiteFooter() {
                 <a
                   href={social.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
                   className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border bg-surface text-text-secondary transition-colors duration-200 hover:bg-surface-muted hover:text-text"

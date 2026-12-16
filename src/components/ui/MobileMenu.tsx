@@ -218,7 +218,7 @@ export function MobileMenu({ links, socials, name }: MobileMenuProps) {
                   <a
                     href={social.href}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     aria-label={social.label}
                     title={social.label}
                     tabIndex={open ? 0 : -1}

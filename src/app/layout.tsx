@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
-import { site } from "@/data/site";
+import { site, siteUrl } from "@/data/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,22 +18,91 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const title = `${site.name} — ${site.role}`;
+const isProduction = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: title,
+    default: site.title,
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  openGraph: {
-    title,
-    description: site.description,
-    type: "website",
-    locale: "en_US",
+  applicationName: site.name,
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
+  publisher: site.name,
+  keywords: [
+    "Besufikad Hosiso",
+    "Full Stack Developer",
+    "Web Developer",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "Supabase",
+    "Ethiopia",
+    "Portfolio",
+  ],
+  alternates: {
+    canonical: "/",
   },
-  robots: { index: true, follow: true },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
+    type: "website",
+    locale: site.locale,
+    images: [
+      {
+        url: site.defaultOgImagePath,
+        width: 1200,
+        height: 630,
+        alt: site.defaultOgAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [site.defaultOgImagePath],
+  },
+  robots: isProduction
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      }
+    : {
+        index: false,
+        follow: false,
+        googleBot: {
+          index: false,
+          follow: false,
+          "max-image-preview": "none",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
+  category: "technology",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#F6F9F5",
 };
 
 export default function RootLayout({

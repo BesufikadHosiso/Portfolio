@@ -3,7 +3,9 @@ import { Button } from "@/components/ui/Button";
 import { ProjectGallery } from "@/components/ui/ProjectGallery";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { content } from "@/data/content";
+import { site, siteUrl } from "@/data/site";
 import type { Project } from "@/data/projects";
 
 type ProjectDetailProps = {
@@ -14,8 +16,58 @@ type ProjectDetailProps = {
 };
 
 export function ProjectDetail({ project, previousProject, nextProject, compact = false }: ProjectDetailProps) {
+  const projectUrl = `${siteUrl}/projects/${project.slug}`;
+  const image = project.media.find((item) => item.type === "image")?.src ?? project.media[0]?.poster;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: project.title,
+      description: project.description,
+      url: projectUrl,
+      image: image ? `${siteUrl}${image}` : undefined,
+      author: {
+        "@type": "Person",
+        name: site.name,
+        url: siteUrl,
+      },
+      creator: {
+        "@type": "Person",
+        name: site.name,
+        url: siteUrl,
+      },
+      keywords: project.tags.join(", "),
+      inLanguage: "en",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: siteUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Projects",
+          item: `${siteUrl}/#projects`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: project.title,
+          item: projectUrl,
+        },
+      ],
+    },
+  ];
+
   return (
     <article className={compact ? "" : "pb-8"}>
+      {!compact ? <JsonLd data={jsonLd} /> : null}
       <div className={compact ? "space-y-8" : "space-y-10"}>
         <header className="max-w-4xl">
           <Reveal index={0} disabled={compact}>
