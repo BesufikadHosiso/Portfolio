@@ -46,6 +46,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    google: "dGpt-ltnV3bewYeOQJvxSSrD2aPw40T8HG4bBliS8BI",
+  },
   formatDetection: {
     email: false,
     address: false,
