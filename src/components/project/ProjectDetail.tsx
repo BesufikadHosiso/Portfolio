@@ -62,7 +62,7 @@ export function ProjectDetail({
 
         <ProjectGallery title={project.title} media={project.media} />
 
-        <div className="grid gap-10 border-t border-border pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+        <div className="grid grid-cols-1 gap-10 border-t border-border pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Overview</p>
             <p className="mt-4 text-lg leading-relaxed text-text-secondary">{project.description}</p>
@@ -119,7 +119,7 @@ export function ProjectDetail({
         {(previousProject || nextProject) ? (
           <nav
             aria-label="Project navigation"
-            className="grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
+            className="grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2"
           >
             <div>
               {previousProject ? (

@@ -8,7 +8,7 @@ import { certificationGroups } from "@/data/certifications";
 export function Certifications() {
   return (
     <Section {...content.sections.certifications} id="certifications">
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-6">
         {certificationGroups.map((group) => (
           <Reveal key={group.issuer} index={0}>
             <Card className="p-8">

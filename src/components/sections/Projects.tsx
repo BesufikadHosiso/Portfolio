@@ -60,9 +60,9 @@ export function Projects() {
   return (
     <>
       <Section {...content.sections.projects} id="projects">
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
-            <Reveal key={project.slug} as="li" index={index % 2} className="h-full">
+            <Reveal key={project.slug} as="li" index={index % 2} className="h-full min-w-0">
               <ProjectCard project={project} onSelect={openProject} />
             </Reveal>
           ))}

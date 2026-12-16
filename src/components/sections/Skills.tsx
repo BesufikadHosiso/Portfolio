@@ -7,7 +7,7 @@ import { skillGroups } from "@/data/skills";
 export function Skills() {
   return (
     <Section {...content.sections.skills} id="skills">
-      <div className="grid gap-12 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
         {skillGroups.map((group, index) => (
           <Reveal key={group.label} index={index % 2}>
             <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-accent">

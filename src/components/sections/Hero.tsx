@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="overflow-clip">
-      <div className="mx-auto grid w-full max-w-6xl gap-16 px-6 pb-24 pt-20 sm:pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-20 lg:px-8 lg:pb-32">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-16 px-6 pb-24 pt-20 sm:pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-20 lg:px-8 lg:pb-32">
         <div>
           <Reveal variant="entry" index={0}>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{site.role}</p>

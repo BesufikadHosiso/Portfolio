@@ -71,21 +71,21 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         </div>
         <div className="flex flex-1 flex-col p-7">
           <div className="flex items-start justify-between gap-4">
-            <div>
+            <div className="min-w-0">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
                 {project.role}
                 {project.year ? ` · ${project.year}` : ""}
               </p>
-              <h3 className="mt-3 text-xl font-medium tracking-tight">{project.title}</h3>
+              <h3 className="mt-3 wrap-break-word text-xl font-medium tracking-tight">{project.title}</h3>
             </div>
             <span
               aria-hidden="true"
-              className="mt-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border bg-surface-muted text-text-secondary transition duration-200 group-hover:border-accent/30 group-hover:text-accent"
+              className="mt-1 inline-flex min-h-11 min-w-11 flex-none items-center justify-center rounded-full border border-border bg-surface-muted text-text-secondary transition duration-200 group-hover:border-accent/30 group-hover:text-accent"
             >
               ↗
             </span>
           </div>
-          <p className="mt-3 text-base leading-relaxed text-text-secondary">{project.oneLineSummary}</p>
+          <p className="mt-3 wrap-break-word text-base leading-relaxed text-text-secondary">{project.oneLineSummary}</p>
           <ul className="mt-auto flex flex-wrap gap-2 pt-8">
             {project.tags.slice(0, 4).map((tag) => (
               <li key={tag}>
