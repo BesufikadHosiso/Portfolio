@@ -8,16 +8,11 @@ type MobileMenuProps = {
   links: NavItem[];
   socials: SocialLink[];
   name: string;
+  activeHash: string | null;
 };
 
-function getHash(): string {
-  if (typeof window === "undefined") return "";
-  return window.location.hash;
-}
-
-export function MobileMenu({ links, socials, name }: MobileMenuProps) {
+export function MobileMenu({ links, socials, name, activeHash }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState<string>("");
   const panelId = useId();
   const titleId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -27,41 +22,6 @@ export function MobileMenu({ links, socials, name }: MobileMenuProps) {
   const close = useCallback(() => {
     setOpen(false);
   }, []);
-
-  useEffect(() => {
-    setActiveHash(getHash() || "#about");
-    const onHashChange = () => setActiveHash(getHash());
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
-
-  useEffect(() => {
-    const sectionIds = links
-      .map((link) => link.href)
-      .filter((href) => href.startsWith("#"))
-      .map((href) => href.slice(1));
-
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el instanceof HTMLElement);
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveHash(`#${visible.target.id}`);
-        }
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [links]);
 
   useEffect(() => {
     if (!open) return;

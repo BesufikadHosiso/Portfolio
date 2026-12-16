@@ -1,7 +1,14 @@
+"use client";
+
 import { MobileMenu } from "@/components/ui/MobileMenu";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { site } from "@/data/site";
 
+const SECTION_IDS = site.nav.map((item) => item.href.slice(1));
+
 export function SiteHeader() {
+  const activeHash = useActiveSection(SECTION_IDS);
+
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-bg/90">
       <nav
@@ -12,18 +19,30 @@ export function SiteHeader() {
           {site.name}
         </a>
         <ul className="hidden flex-wrap items-center gap-1 md:flex sm:gap-2">
-          {site.nav.map((item) => (
-            <li key={item.href}>
-              <a
-                href={`/${item.href}`}
-                className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm text-text-secondary transition-colors duration-200 hover:bg-surface-muted hover:text-text"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {site.nav.map((item) => {
+            const active = activeHash === item.href;
+
+            return (
+              <li key={item.href}>
+                <a
+                  href={`/${item.href}`}
+                  aria-current={active ? "location" : undefined}
+                  className={`inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm transition-colors duration-200 hover:bg-surface-muted ${
+                    active ? "text-accent" : "text-text-secondary hover:text-text"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
-        <MobileMenu links={site.nav} socials={site.socials} name={site.name} />
+        <MobileMenu
+          links={site.nav}
+          socials={site.socials}
+          name={site.name}
+          activeHash={activeHash}
+        />
       </nav>
     </header>
   );
